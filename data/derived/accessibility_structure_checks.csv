@@ -1,0 +1,4 @@
+protein,pdb,n_residues,n_arg_lys,basic_positions_match_cg
+lysozyme,2CDS,129,17,True
+ribonuclease,5RSA,124,14,True
+acgn,2CGA,245,18,True

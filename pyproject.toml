@@ -1,0 +1,42 @@
+[project]
+name = "multivalent-anion-anisotropy-si"
+version = "1.0.0"
+description = "Simulation inputs, processed results and analysis code for 'Surface accessibility and charge anisotropy in multivalent-anion-mediated protein interactions'"
+readme = "README.md"
+license = "CC-BY-4.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "numpy==2.2.6",
+    "scipy==1.15.3",
+    "pandas==2.3.3",
+    "matplotlib==3.10.8",
+    "SciencePlots==2.2.1",
+    "PyYAML>=6.0",
+    "Jinja2==3.1.6",
+    "pillow==12.2.0",
+    "biopython==1.87",
+    "freesasa==2.2.1",
+]
+
+[project.optional-dependencies]
+# Only for the two PyMOL renders (figS_model_structures, figS_potential_map); their published
+# images are committed, so every other script runs without it.  uv sync --extra render
+render = ["pymol-open-source-whl==3.2.0.3"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+# `make format` / `make lint` (see Makefile) run these on analysis/ and zenodo/
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+# ruff's default rules: syntax errors, undefined and unused names, import and naming problems
+select = ["E4", "E7", "E9", "F"]
+# The scripts import analysis/common.py after adding analysis/ to sys.path, and select the
+# non-interactive matplotlib backend before importing pyplot, so some imports are deliberately late.
+ignore = ["E402"]
+
+[dependency-groups]
+dev = ["ruff==0.8.6"]

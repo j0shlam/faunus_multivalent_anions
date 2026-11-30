@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+# unpacked Zenodo archive of raw Faunus outputs (see zenodo/README.md)
+raw/
+.ruff_cache/

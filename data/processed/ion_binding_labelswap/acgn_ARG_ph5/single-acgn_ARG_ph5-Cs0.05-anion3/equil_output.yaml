@@ -1,0 +1,141 @@
+version:
+  faunus: 3.0.0-beta.2
+  git_revision: v3.0.0-beta.2-52-g8ca9a97-dirty
+medium:
+  permittivity: !Fixed 80.0
+  salt: null
+  temperature: 298.15
+blocks:
+- molecule: protein0
+  N: 1
+  active: null
+  insert: !FixedCOM
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotate: false
+- molecule: cations
+  N: 725
+  active: null
+  insert: !RandomAtomPos
+    directions: xyz
+- molecule: anions
+  N: 244
+  active: null
+  insert: !RandomAtomPos
+    directions: xyz
+cell: !Cuboid
+- 200.0
+- 200.0
+- 200.0
+energy_change:
+  drift: 0.1653898667791509
+  final: -3009.122696070721
+  initial: 3811105722488.032
+energy_timers:
+- cell_overlap:
+    total: 0.13
+    energy: 0.09
+    update: 0.04
+- nonbonded:
+    total: 99.87
+    energy: 99.78
+    update: 0.08
+propagate:
+  steps: 20000
+  seed: Hardware
+  collections:
+  - !Stochastic
+    cycles: 20
+    elapsed_seconds: 1784.828575746
+    moves:
+    - !TranslateAtom
+      atom: null
+      molecule: cations
+      max_displacement: 40.0
+      weight: 1.0
+      repeat: 100
+      statistics:
+        num_trials: 20005800
+        num_accepted: 11964583
+        mean_square_displacement:
+          mean: 277.57946225545936
+          samples: 20005800
+        elapsed_seconds: 0.0
+        info: {}
+        energy_change_sum: -357874.2113483265
+        acceptance_ratio: 0.5980557138429855
+    - !TranslateAtom
+      atom: null
+      molecule: anions
+      max_displacement: 40.0
+      weight: 1.0
+      repeat: 61
+      statistics:
+        num_trials: 12196462
+        num_accepted: 3456404
+        mean_square_displacement:
+          mean: 87.2040932120031
+          samples: 12196462
+        elapsed_seconds: 0.0
+        info: {}
+        energy_change_sum: -3811105366462.133
+        acceptance_ratio: 0.2833939875350737
+  - !Deterministic
+    cycles: 1
+    elapsed_seconds: 454.575196038
+    moves:
+    - !TranslateAtom
+      atom: null
+      molecule: anions
+      max_displacement: 5.0
+      preferential:
+        reference: molecule protein0
+        exponent: 1.0
+        offset: 50.0
+        sum_bias: 834.4049485805865
+        mean_bias:
+          mean: 0.011483195178667539
+          samples: 4000000
+        bounding_radii:
+        - 26.577443860478745
+      weight: 1.0
+      repeat: 200
+      statistics:
+        num_trials: 4000000
+        num_accepted: 2749788
+        mean_square_displacement:
+          mean: 4.797182952994539
+          samples: 4000000
+        elapsed_seconds: 0.0
+        info: {}
+        energy_change_sum: -1353.1963768626729
+        acceptance_ratio: 0.687447
+    - !TranslateAtom
+      atom: null
+      molecule: cations
+      max_displacement: 5.0
+      preferential:
+        reference: molecule protein0
+        exponent: 1.0
+        offset: 50.0
+        sum_bias: 623.4270384115563
+        mean_bias:
+          mean: 0.011668844595260196
+          samples: 4000000
+        bounding_radii:
+        - 26.577443860478745
+      weight: 1.0
+      repeat: 200
+      statistics:
+        num_trials: 4000000
+        num_accepted: 3398173
+        mean_square_displacement:
+          mean: 6.589714356462855
+          samples: 4000000
+        elapsed_seconds: 0.0
+        info: {}
+        energy_change_sum: 192.22013596906237
+        acceptance_ratio: 0.84954325
+  criterion: MetropolisHastings

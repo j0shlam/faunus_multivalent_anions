@@ -1,0 +1,10 @@
+protein,pH,max_coord_shift,max_radius_shift
+lysozyme,5,0.0,0.0
+lysozyme,7,0.0,0.0
+lysozyme,9,0.0,0.0
+ribonuclease,5,0.0,0.0
+ribonuclease,7,0.0,0.0
+ribonuclease,9,0.0,0.0
+acgn,5,0.0,0.0
+acgn,7,0.0,0.0
+acgn,9,0.0,0.0

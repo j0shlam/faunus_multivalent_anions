@@ -1,0 +1,300 @@
+version:
+  faunus: 3.0.0-beta.2
+  git_revision: v3.0.0-beta.2-52-g8ca9a97-dirty
+medium:
+  permittivity: !Fixed 80.0
+  salt: null
+  temperature: 298.15
+blocks:
+- molecule: protein0
+  N: 1
+  active: null
+  insert: !FixedCOM
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotate: false
+- molecule: cations
+  N: 21
+  active: null
+  insert: !RandomAtomPos
+    directions: xyz
+- molecule: anions
+  N: 7
+  active: null
+  insert: !RandomAtomPos
+    directions: xyz
+cell: !Cuboid
+- 200.0
+- 200.0
+- 200.0
+energy_change:
+  drift: 8.532055062460131e-10
+  final: -105.95662750435164
+  initial: -94.2061438296815
+energy_timers:
+- cell_overlap:
+    total: 0.5
+    energy: 0.35
+    update: 0.16
+- nonbonded:
+    total: 99.5
+    energy: 99.21
+    update: 0.29
+propagate:
+  steps: 500000
+  seed: Hardware
+  collections:
+  - !Stochastic
+    cycles: 20
+    elapsed_seconds: 1169.596631252
+    moves:
+    - !TranslateAtom
+      atom: null
+      molecule: cations
+      max_displacement: 40.0
+      weight: 1.0
+      repeat: 5
+      statistics:
+        num_trials: 25001350
+        num_accepted: 21144134
+        mean_square_displacement:
+          mean: 429.51399247267636
+          samples: 25001350
+        elapsed_seconds: 0.0
+        info: {}
+        energy_change_sum: -7586.29578635533
+        acceptance_ratio: 0.8457196911366787
+    - !TranslateAtom
+      atom: null
+      molecule: anions
+      max_displacement: 40.0
+      weight: 1.0
+      repeat: 4
+      statistics:
+        num_trials: 19998920
+        num_accepted: 8389135
+        mean_square_displacement:
+          mean: 179.7468629770992
+          samples: 19998920
+        elapsed_seconds: 0.0
+        info: {}
+        energy_change_sum: 7647.35030313904
+        acceptance_ratio: 0.41947940188770194
+  - !Deterministic
+    cycles: 1
+    elapsed_seconds: 483.169512684
+    moves:
+    - !TranslateAtom
+      atom: null
+      molecule: anions
+      max_displacement: 5.0
+      preferential:
+        reference: molecule protein0
+        exponent: 1.0
+        offset: 50.0
+        sum_bias: 15407.301583708442
+        mean_bias:
+          mean: 0.007509717428109054
+          samples: 14000000
+        bounding_radii:
+        - 26.567328186266586
+      weight: 1.0
+      repeat: 28
+      statistics:
+        num_trials: 14000000
+        num_accepted: 8502905
+        mean_square_displacement:
+          mean: 4.158643404920009
+          samples: 14000000
+        elapsed_seconds: 0.0
+        info: {}
+        energy_change_sum: 2387.3926652471027
+        acceptance_ratio: 0.6073503571428571
+    - !TranslateAtom
+      atom: null
+      molecule: cations
+      max_displacement: 5.0
+      preferential:
+        reference: molecule protein0
+        exponent: 1.0
+        offset: 50.0
+        sum_bias: 1930.3882476077276
+        mean_bias:
+          mean: 0.011109307401475014
+          samples: 10500000
+        bounding_radii:
+        - 26.567328186266586
+      weight: 1.0
+      repeat: 21
+      statistics:
+        num_trials: 10500000
+        num_accepted: 9892558
+        mean_square_displacement:
+          mean: 7.670186554436423
+          samples: 10500000
+        elapsed_seconds: 0.0
+        info: {}
+        energy_change_sum: -2460.197665706336
+        acceptance_ratio: 0.942148380952381
+  criterion: MetropolisHastings
+analysis:
+- preferential_interaction:
+    num_samples: 110000
+    gamma:
+      mean: 2.1108304110636498
+      error: 0.004716169657088467
+    concentration/Å⁻³:
+      mean: 6.111461986170445e-7
+      error: 5.895212071360588e-10
+    excluded_volume/Å³: 47478.929743714914
+    ligand_radius/Å: 2.0
+    num_residues: 285
+- preferential_interaction:
+    num_samples: 110000
+    gamma:
+      mean: 0.2596452481574147
+      error: 0.00776541470203571
+    concentration/Å⁻³:
+      mean: 2.592544343980274e-6
+      error: 9.706768377544664e-10
+    excluded_volume/Å³: 47478.929743714914
+    ligand_radius/Å: 2.0
+    num_residues: 285
+- rdf:
+    num_samples: 220000
+    num_bins: 198
+- rdf:
+    num_samples: 220000
+    num_bins: 198
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- rdf:
+    num_samples: 220000
+    num_bins: 100
+- sdf:
+    num_samples: 110000
+    grid:
+    - 64
+    - 61
+    - 59
+    resolution/Å: 1.0
+    bulk_normalize: true
+    reference_observations: 110000.0
+    file: sdf_anion.dx
+    reference_file: sdf_reference.xyz
+- sdf:
+    num_samples: 110000
+    grid:
+    - 64
+    - 61
+    - 59
+    resolution/Å: 1.0
+    bulk_normalize: true
+    reference_observations: 110000.0
+    file: sdf_cation.dx
+- multipole:
+    selection: molecule protein0
+    num_samples: 220000
+    charge:
+      mean: 7.116
+      error: 0.0
+    capacitance: 0.0
+    dipole_moment:
+      mean: 91.95970337453886
+      error: 0.0
+    quadrupole_moment:
+      mean: 3215.598487451236
+      error: 0.0
+    quadrupole_tensor:
+      order:
+      - xx
+      - xy
+      - xz
+      - yy
+      - yz
+      - zz
+      values:
+      - -1256.7159818597324
+      - -1975.2958268946786
+      - -189.91917830209007
+      - 818.2487050936224
+      - -107.76892220390195
+      - 438.4672767661086
+      errors:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+- energy:
+    num_samples: 220000
+    mean: -105.75945207819295
+    selections:
+    - molecule protein0
+    - molecule anions
+- energy:
+    num_samples: 220000
+    mean: 31.512293762054977
+    selections:
+    - molecule protein0
+    - molecule cations
+- scaled_widom_insertion:
+    atom: an4
+    num_samples: 55000
+    excess_chemical_potential/kT:
+      short_range:
+        mean: 0.006188149396344219
+        error: 0.00011274874205743203
+      electrostatic:
+        mean: -0.9311352543371042
+        error: 0.0020438480751611547
+      total:
+        mean: -0.924947104940765
+        error: 0.002045664859372311
+    unscaled_widom/kT:
+      mean: -0.6999160187031296
+      error: 0.002752306726993796
+- scaled_widom_insertion:
+    atom: cat1
+    num_samples: 55000
+    excess_chemical_potential/kT:
+      short_range:
+        mean: 0.006188149396344219
+        error: 0.00011274874205743203
+      electrostatic:
+        mean: -0.07528883788253565
+        error: 0.0007235414459750106
+      total:
+        mean: -0.06910068848619103
+        error: 0.0007346232879670763
+    unscaled_widom/kT:
+      mean: -0.06006017181313207
+      error: 0.0011587558478132487

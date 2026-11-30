@@ -1,0 +1,4 @@
+estimand,estimate,ci_lo,ci_hi,se,method,n_residues,n_proteins
+"pooled OLS is_lys (residue-weighted, matched-exposure)",0.2102,,,0.0041,naive residue-level OLS SE (NOT hierarchical),179847,8573
+within-protein FE is_lys (matched-exposure),0.2646,0.2548,0.2758,0.0056,"protein-level bootstrap (400x), rows demeaned within structure",179847,8573
+protein-weighted mean (Lys-Arg) z gap,0.4584,,,,Lys>Arg in 79% of proteins,179847,7520

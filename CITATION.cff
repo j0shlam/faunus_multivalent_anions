@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite the article below and this repository."
+title: "Multivalent anions, surface accessibility and charge anisotropy: supporting data and code"
+type: dataset
+license: CC-BY-4.0
+version: 1.0.0
+# TODO: given names, ORCIDs, affiliations; repository URL; DOIs once minted
+authors:
+  - family-names: Lam
+    given-names: TODO
+  - family-names: Arshad
+    given-names: TODO
+  - family-names: Bye
+    given-names: TODO
+  - family-names: Lund
+    given-names: TODO
+  - family-names: Curtis
+    given-names: TODO
+keywords:
+  - protein-protein interactions
+  - multivalent anions
+  - coarse-grained Monte Carlo
+  - Faunus
+  - second virial coefficient
+preferred-citation:
+  type: article
+  title: "Surface accessibility and charge anisotropy in multivalent-anion-mediated protein interactions"
+  authors:
+    - family-names: Lam
+      given-names: TODO
+    - family-names: Arshad
+      given-names: TODO
+    - family-names: Bye
+      given-names: TODO
+    - family-names: Lund
+      given-names: TODO
+    - family-names: Curtis
+      given-names: TODO
+  year: 2026
+  status: in-preparation
